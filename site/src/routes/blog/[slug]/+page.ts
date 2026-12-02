@@ -1,4 +1,4 @@
-import type { BlogFrontmatter } from '$lib/utils/types';
+import type { BlogFrontmatter } from '#lib/utils/types.d.ts';
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 

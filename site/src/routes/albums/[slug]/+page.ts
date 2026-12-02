@@ -1,8 +1,8 @@
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import type { AlbumThumb } from '../../../app';
-import type { Album } from '$lib/albums';
-import { stem } from '$lib/path-utils';
+import type { Album } from '#lib/albums.ts';
+import { stem } from '#lib/path-utils.ts';
 
 const albumGlob = import.meta.glob('/src/content/albums/*.yml', { eager: true, query: '?raw' });
 

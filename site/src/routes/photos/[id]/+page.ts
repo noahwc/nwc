@@ -1,9 +1,9 @@
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { readableDateTransform } from '$lib/utils/utils';
-import type { Photo } from '$lib/photos';
-import type { Album } from '$lib/albums';
-import { stem } from '$lib/path-utils';
+import { readableDateTransform } from '#lib/utils/utils.ts';
+import type { Photo } from '#lib/photos.ts';
+import type { Album } from '#lib/albums.ts';
+import { stem } from '#lib/path-utils.ts';
 
 const photoGlob = import.meta.glob('/src/content/photos/*.jpg', { eager: true, query: '?url' });
 

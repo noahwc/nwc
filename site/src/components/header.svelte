@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	interface NavItem {
 		url: string;
@@ -16,7 +16,7 @@
 
 <nav>
 	{#each links as link (link.label)}
-		<a class:active={$page.url.pathname === link.url} href={link.url}>{link.label}</a>
+		<a class:active={page.url.pathname === link.url} href={link.url}>{link.label}</a>
 	{/each}
 </nav>
 

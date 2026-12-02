@@ -1,5 +1,5 @@
 <script>
-	import '$lib/css/base.css';
+	import '#lib/css/base.css';
 	import Header from '../components/header.svelte';
 	const { children } = $props();
 </script>

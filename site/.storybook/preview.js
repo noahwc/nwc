@@ -1,5 +1,7 @@
-/** @type { import('@storybook/svelte').Preview } */
-const preview = {
+import { definePreview } from '@storybook/sveltekit';
+
+export default definePreview({
+	addons: [],
 	parameters: {
 		controls: {
 			matchers: {
@@ -8,6 +10,4 @@ const preview = {
 			}
 		}
 	}
-};
-
-export default preview;
+});

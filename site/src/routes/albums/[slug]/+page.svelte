@@ -3,7 +3,7 @@
 	import type { AlbumThumb } from '../../../app';
 
 	let { data } = $props();
-	const items: AlbumThumb[] = data.items;
+	const items: AlbumThumb[] = $derived(data.items);
 </script>
 
 <article class="album-header">

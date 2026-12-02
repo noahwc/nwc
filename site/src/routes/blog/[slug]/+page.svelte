@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { readableDateTransform } from '$lib/utils/utils';
+	import { readableDateTransform } from '#lib/utils/utils.ts';
 
 	let { data } = $props();
 
-	const date_string = readableDateTransform(data.date || '');
-	const Body = data.body;
+	const date_string = $derived(readableDateTransform(data.date || ''));
+	const Body = $derived(data.body);
 </script>
 
 <article>

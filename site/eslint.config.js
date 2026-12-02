@@ -28,6 +28,12 @@ export default ts.config(
 		}
 	},
 	{
-		ignores: ['build/', '.svelte-kit/', 'dist/']
+		rules: {
+			// No base path is configured, so resolve() is a no-op for every internal link here.
+			'svelte/no-navigation-without-resolve': ['error', { ignoreLinks: true }]
+		}
+	},
+	{
+		ignores: ['build/', '.svelte-kit/', 'dist/', 'storybook-static/']
 	}
 );

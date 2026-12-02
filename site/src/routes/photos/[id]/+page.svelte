@@ -1,6 +1,6 @@
 <script lang="ts">
 	let { data } = $props();
-	const { photo, albums, dateLabel } = data;
+	const { photo, albums, dateLabel } = $derived(data);
 </script>
 
 <article class="full-width">

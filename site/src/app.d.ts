@@ -1,4 +1,4 @@
-import type { Image } from '$lib/photos';
+import type { Image } from '#lib/photos.ts';
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 declare global {
@@ -26,4 +26,4 @@ export interface AlbumMeta {
 	cover?: Image;
 }
 
-export type { Image } from '$lib/photos';
+export type { Image } from '#lib/photos.ts';

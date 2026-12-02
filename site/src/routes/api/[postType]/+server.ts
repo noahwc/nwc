@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import { getPhotos } from '$lib/photos';
-import { getAlbums } from '$lib/albums';
-import { stem } from '$lib/path-utils';
+import { getPhotos } from '#lib/photos.ts';
+import { getAlbums } from '#lib/albums.ts';
+import { stem } from '#lib/path-utils.ts';
 
 export const prerender = true;
 
