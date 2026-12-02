@@ -19,18 +19,24 @@ export default ts.config(
 		}
 	},
 	{
+		// type-aware linting (used by svelte/no-navigation-without-resolve)
+		files: ['**/*.ts', '**/*.svelte'],
+
+		languageOptions: {
+			parserOptions: {
+				projectService: true,
+				extraFileExtensions: ['.svelte'],
+				tsconfigRootDir: import.meta.dirname
+			}
+		}
+	},
+	{
 		files: ['**/*.svelte'],
 
 		languageOptions: {
 			parserOptions: {
 				parser: ts.parser
 			}
-		}
-	},
-	{
-		rules: {
-			// No base path is configured, so resolve() is a no-op for every internal link here.
-			'svelte/no-navigation-without-resolve': ['error', { ignoreLinks: true }]
 		}
 	},
 	{

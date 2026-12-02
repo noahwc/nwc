@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+
 	let { data } = $props();
 	const { photo, albums, dateLabel } = $derived(data);
 </script>
@@ -18,7 +20,9 @@
 		{#if albums.length}
 			<br />Albums:
 			{#each albums as a, i (a.slug)}
-				<a href={`/albums/${a.slug}`}>{a.title}</a>{#if i < albums.length - 1},
+				<a href={resolve('/albums/[slug]', { slug: a.slug })}>
+					{a.title}
+				</a>{#if i < albums.length - 1},
 				{/if}
 			{/each}
 		{/if}

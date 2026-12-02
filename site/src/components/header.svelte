@@ -1,16 +1,18 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import type { ResolvedPathname } from '$app/types';
 
 	interface NavItem {
-		url: string;
+		url: ResolvedPathname;
 		label: string;
 	}
 
 	const links: NavItem[] = [
-		{ url: '/', label: 'Home' },
-		{ url: '/photos', label: 'Pictures' },
-		{ url: '/albums', label: 'Albums' },
-		{ url: '/about', label: 'About' }
+		{ url: resolve('/'), label: 'Home' },
+		{ url: resolve('/photos'), label: 'Pictures' },
+		{ url: resolve('/albums'), label: 'Albums' },
+		{ url: resolve('/about'), label: 'About' }
 	];
 </script>
 

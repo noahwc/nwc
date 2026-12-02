@@ -39,9 +39,11 @@ Personal site: photos, albums, and a small blog, built with SvelteKit and preren
 
 ## Deployment
 
-Push to `main`; [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) builds and deploys `build/` to GitHub Pages.
+Push to `main`; [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) builds and deploys `build/` to GitHub Pages (currently a project site at <https://noahwc.github.io/nwc/>).
 
-One-time setup: repository **Settings → Pages → Source: GitHub Actions**. The site is served from a root domain, so no `paths.base` is configured; if you move it to a project page (`/<repo>`), set `paths.base` and make internal links/fetches base-aware.
+One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
+
+The base path is not hard-coded: the deploy workflow takes `base_path` from `actions/configure-pages` and passes it to the build as `BASE_PATH`, and `vite.config.ts` feeds it to `paths.base`. That means the same build works for a project site (`/nwc`), a user site, or a custom domain (empty base). Because of this, every internal link and client-side `fetch` must go through `resolve()` from `$app/paths`; the `svelte/no-navigation-without-resolve` lint rule enforces it (ESLint runs with type information).
 
 ## Dependency updates
 

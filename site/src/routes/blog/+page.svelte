@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+
 	let { data } = $props();
 </script>
 
@@ -9,7 +11,7 @@
 <ul>
 	{#each data.posts as post (post.meta.title)}
 		<li>
-			<a href={post.path}>
+			<a href={resolve('/blog/[slug]', { slug: post.slug })}>
 				{post.meta.title}
 			</a>
 			{#if post.meta.description}

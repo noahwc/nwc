@@ -14,7 +14,7 @@ async function getBlog() {
 				resolver as () => Promise<{ metadata: Record<string, string> }>
 			)();
 			const slug = stem(filepath);
-			return { meta: metadata, path: `/blog/${slug}` };
+			return { meta: metadata, slug };
 		})
 	);
 }

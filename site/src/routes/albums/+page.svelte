@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+
 	let { data } = $props();
 </script>
 
@@ -6,7 +8,11 @@
 
 <div class="album-list">
 	{#each data.albums as album (album.slug)}
-		<a href={`/albums/${album.slug}`} class="album-entry" aria-label={`${album.title} album`}>
+		<a
+			href={resolve('/albums/[slug]', { slug: album.slug })}
+			class="album-entry"
+			aria-label={`${album.title} album`}
+		>
 			{#if album.cover}
 				<enhanced:img
 					class="img"
