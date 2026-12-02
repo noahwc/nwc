@@ -1,38 +1,50 @@
-# sv
+# site
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Personal site: photos, albums, and a small blog, built with SvelteKit and prerendered with `adapter-static`.
 
-## Creating a project
+## Prerequisites
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Node 26 (`nvm use` reads the repo-root `.nvmrc`)
+- npm (lockfile committed; use `npm ci` for clean installs)
 
-```bash
-# create a new project in the current directory
-npx sv create
+## Commands
 
-# create a new project in my-app
-npx sv create my-app
-```
+| Command                   | What it does                                                 |
+| ------------------------- | ------------------------------------------------------------ |
+| `npm run dev`             | Dev server on <http://localhost:5173>                        |
+| `npm run build`           | Prerender to `build/` (plus `404.html` fallback)             |
+| `npm run preview`         | Serve the last build locally                                 |
+| `npm run check`           | `svelte-kit sync` + `svelte-check` (types and a11y warnings) |
+| `npm run lint`            | Prettier, ESLint, Stylelint                                  |
+| `npm run format`          | Rewrite files with Prettier                                  |
+| `npm run verify`          | check + lint + build + Storybook build (what CI runs)        |
+| `npm run storybook`       | Component workbench on <http://localhost:6006>               |
+| `npm run build-storybook` | Build the static Storybook to `storybook-static/`            |
 
-## Developing
+## Project layout
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+- `src/routes/` — pages and the `/api/*` JSON endpoints used by client-side loads
+- `src/lib/content.ts` — the single place that globs content files and derives ids/slugs
+- `src/lib/photos.ts`, `src/lib/albums.ts` — build-time data (EXIF, YAML); server-only
+- `src/lib/types.ts` — shared types (`Image`, `Photo`, `Album`, `AlbumThumb`, `BlogFrontmatter`)
+- `src/content/` — photos, album YAML, blog markdown, `photos.meta.yaml` overrides
+- `vite.config.ts` — all app config (SvelteKit 3 has no `svelte.config.js`); adapter, prerender, mdsvex
+- `.storybook/` — Storybook 11 config; stories live next to components as `*.stories.ts`
 
-```bash
-npm run dev
+## Content
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+- **Photos**: drop a `.jpg` into `src/content/photos/`. The file stem is the id. Dates come from EXIF, then file mtime. Override title/date/description in `src/content/photos.meta.yaml`, keyed by id.
+- **Albums**: add a YAML file to `src/content/albums/`. `title` is required; `images` is a list of photo ids (strings, or `{ id, title?, description? }`); `cover` is an optional photo id. Unknown photo ids are silently skipped.
+- **Blog**: add markdown to `src/content/blog/`. Frontmatter needs `title` and `date`; the file stem is the slug. Pages are prerendered via each route's `entries()` export.
 
-## Building
+## Deployment
 
-To create a production version of your app:
+Push to `main`; [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) builds and deploys `build/` to GitHub Pages.
 
-```bash
-npm run build
-```
+One-time setup: repository **Settings → Pages → Source: GitHub Actions**. The site is served from a root domain, so no `paths.base` is configured; if you move it to a project page (`/<repo>`), set `paths.base` and make internal links/fetches base-aware.
 
-You can preview the production build with `npm run preview`.
+## Dependency updates
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Dependabot ([.github/dependabot.yml](../.github/dependabot.yml)) opens grouped minor/patch PRs weekly; every PR runs `npm run verify` in CI ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
+
+TypeScript is pinned to `~6.0.3` and Dependabot ignores 7.x: `svelte-check` and `typescript-eslint` do not support TypeScript 7 yet. Remove that ignore once they do.
