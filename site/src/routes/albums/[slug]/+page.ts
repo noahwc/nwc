@@ -1,12 +1,9 @@
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import type { AlbumThumb } from '../../../app';
-import type { Album } from '#lib/albums.ts';
-import { stem } from '#lib/path-utils.ts';
+import { albumSlugs } from '#lib/content.ts';
+import type { Album, AlbumThumb } from '#lib/types.ts';
 
-const albumGlob = import.meta.glob('/src/content/albums/*.yml', { eager: true, query: '?raw' });
-
-export const entries = () => Object.keys(albumGlob).map((p) => ({ slug: stem(p) }));
+export const entries = () => albumSlugs.map((slug) => ({ slug }));
 
 export const load: PageLoad = async ({ params, fetch }) => {
 	const response = await fetch('/api/albums');

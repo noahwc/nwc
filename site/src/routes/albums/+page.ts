@@ -1,5 +1,5 @@
 import type { PageLoad } from './$types';
-import type { Album } from '#lib/albums.ts';
+import type { Album } from '#lib/types.ts';
 
 export const load: PageLoad = async ({ fetch }) => {
 	const response = await fetch('/api/albums');

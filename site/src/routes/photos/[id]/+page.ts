@@ -1,13 +1,10 @@
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
+import { photoIds } from '#lib/content.ts';
+import type { Album, Photo } from '#lib/types.ts';
 import { readableDateTransform } from '#lib/utils/utils.ts';
-import type { Photo } from '#lib/photos.ts';
-import type { Album } from '#lib/albums.ts';
-import { stem } from '#lib/path-utils.ts';
 
-const photoGlob = import.meta.glob('/src/content/photos/*.jpg', { eager: true, query: '?url' });
-
-export const entries = () => Object.keys(photoGlob).map((p) => ({ id: stem(p) }));
+export const entries = () => photoIds.map((id) => ({ id }));
 
 export const load: PageLoad = async ({ params, fetch }) => {
 	const id = params.id;

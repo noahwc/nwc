@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { AlbumThumb } from '../app';
+	import type { AlbumThumb } from '#lib/types.ts';
 
 	let { items }: { items: AlbumThumb[] } = $props();
 </script>

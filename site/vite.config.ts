@@ -10,20 +10,9 @@ export default defineConfig({
 		enhancedImages(),
 		mdsvex({ extensions: ['.md'] }),
 		sveltekit({
-			adapter: adapter(),
+			adapter: adapter({ fallback: '404.html' }),
 			prerender: {
-				entries: [
-					'*',
-					'/blog',
-					'/blog/*',
-					'/photos',
-					'/photos/*',
-					'/albums',
-					'/albums/*',
-					'/api/blog',
-					'/api/photos',
-					'/api/albums'
-				]
+				entries: ['*', '/api/blog', '/api/photos', '/api/albums']
 			}
 		})
 	]

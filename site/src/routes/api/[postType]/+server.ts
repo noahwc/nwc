@@ -1,16 +1,15 @@
 import { json } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import { getPhotos } from '#lib/photos.ts';
 import { getAlbums } from '#lib/albums.ts';
+import { blogSources } from '#lib/content.ts';
+import { getPhotos } from '#lib/photos.ts';
 import { stem } from '#lib/path-utils.ts';
 
 export const prerender = true;
 
-const blogFiles = import.meta.glob('/src/content/blog/*.md');
-
 async function getBlog() {
 	return Promise.all(
-		Object.entries(blogFiles).map(async ([filepath, resolver]) => {
+		Object.entries(blogSources).map(async ([filepath, resolver]) => {
 			const { metadata } = await (
 				resolver as () => Promise<{ metadata: Record<string, string> }>
 			)();

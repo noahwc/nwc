@@ -1,6 +1,9 @@
-import type { BlogFrontmatter } from '#lib/utils/types.d.ts';
 import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
+import { blogSlugs } from '#lib/content.ts';
+import type { BlogFrontmatter } from '#lib/types.ts';
+
+export const entries = () => blogSlugs.map((slug) => ({ slug }));
 
 export const load: PageLoad = async ({ params }) => {
 	try {

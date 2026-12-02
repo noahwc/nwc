@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Gallery from '../../../components/gallery.svelte';
-	import type { AlbumThumb } from '../../../app';
+	import type { AlbumThumb } from '#lib/types.ts';
 
 	let { data } = $props();
 	const items: AlbumThumb[] = $derived(data.items);
