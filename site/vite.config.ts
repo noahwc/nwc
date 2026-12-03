@@ -17,9 +17,7 @@ export default defineConfig({
 		sveltekit({
 			adapter: adapter({ fallback: '404.html' }),
 			paths: { base },
-			prerender: {
-				entries: ['*', '/api/blog', '/api/photos', '/api/albums']
-			}
+			prerender: { entries: ['*'] }
 		})
 	]
 });

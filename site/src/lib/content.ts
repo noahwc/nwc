@@ -1,4 +1,4 @@
-import { stem } from './path-utils';
+import { resolve } from '$app/paths';
 import type { Image } from './types';
 
 /** All source photos, processed by enhanced-img at four widths. Browser-safe. */
@@ -16,6 +16,5 @@ export const albumSources = import.meta.glob('/src/content/albums/*.yml', {
 
 export const blogSources = import.meta.glob('/src/content/blog/*.md');
 
-export const photoIds = Object.keys(photoAssets).map((path) => stem(path));
-export const albumSlugs = Object.keys(albumSources).map((path) => stem(path));
-export const blogSlugs = Object.keys(blogSources).map((path) => stem(path));
+/** Base-path-aware link to a photo page. */
+export const photoHref = (id: string) => resolve('/photos/[id]', { id });

@@ -1,7 +1,6 @@
 import { definePreview } from '@storybook/sveltekit';
 
 export default definePreview({
-	addons: [],
 	parameters: {
 		controls: {
 			matchers: {

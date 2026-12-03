@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { readableDateTransform } from '#lib/utils/utils.ts';
+	import { readableDateTransform } from '#lib/utils.ts';
 
 	let { data } = $props();
 

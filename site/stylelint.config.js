@@ -8,11 +8,5 @@ export default {
 			}
 		]
 	},
-	overrides: [
-		{
-			files: ['**/*.svelte'],
-			customSyntax: 'postcss-html'
-		}
-	],
 	ignoreFiles: ['build/**', 'coverage/**', 'dist/**', '.svelte-kit/**', 'node_modules/**']
 };
